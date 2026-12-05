@@ -50,9 +50,6 @@ importers:
       '@types/react':
         specifier: 18.3.31
         version: 18.3.31
-      clsx:
-        specifier: 2.1.1
-        version: 2.1.1
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -556,10 +553,6 @@ packages:
 
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
-
-  clsx@2.1.1:
-    resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
-    engines: {node: '>=6'}
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
@@ -1211,8 +1204,6 @@ snapshots:
       require-from-string: 2.0.2
 
   argparse@2.0.1: {}
-
-  clsx@2.1.1: {}
 
   csstype@3.2.4: {}
 
