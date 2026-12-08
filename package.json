@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-local-plugin-reload",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "Marks local plugins and reinstalls them from their original source.",
   "type": "module",
