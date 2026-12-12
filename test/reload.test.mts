@@ -16,7 +16,13 @@ function fixture(destination = bundle.source) {
   const calls = []
   let installed = true
   const service = {
-    async listBundles() { return ok(installed ? [bundle] : []) },
+    async listBundles(...args) {
+      if (args.length !== 1) {
+        throw new Error(`client api: pluginManager/listBundles expected 1 argument(s), got ${args.length}`)
+      }
+      assert.deepEqual(args[0], {})
+      return ok(installed ? [bundle] : [])
+    },
     async inspect(spec, options) {
       assert.equal(spec, destination)
       assert.deepEqual(options, {})
@@ -165,7 +171,7 @@ test('uninstalls the confirmed local bundle without inspecting or reinstalling i
   delete service.installBundle
   assert.deepEqual(await uninstall(service, target), { kind: 'uninstallDone' })
   assert.deepEqual(calls, [['remove', bundle.name]])
-  assert.deepEqual(await service.listBundles(), ok([]))
+  assert.deepEqual(await service.listBundles({}), ok([]))
 })
 
 test('does not uninstall an enabled, changed, protected, or already removed target', async () => {
@@ -194,4 +200,6 @@ test('reports non-applied uninstall results without presenting success', async (
   assert.deepEqual(await uninstall(service, target), { kind: 'removeFailed', detail: 'Still in use' })
   service.removeBundle = async () => ({ ok: false, error: { message: 'Not authorized' } })
   assert.deepEqual(await uninstall(service, target), { kind: 'removeFailed', detail: 'Not authorized' })
+  service.listBundles = async () => ({ ok: false, error: { message: 'Inventory unavailable' } })
+  assert.deepEqual(await uninstall(service, target), { kind: 'removeFailed', detail: 'Inventory unavailable' })
 })

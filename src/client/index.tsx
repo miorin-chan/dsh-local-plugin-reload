@@ -185,7 +185,7 @@ export function apply(ctx: ContextFace): void {
       do {
         requested = false
         try {
-          const answer = await manager.listBundles()
+          const answer = await manager.listBundles({})
           if (!disposed) inventory.set(answer.ok ? answer.value : 'error')
         } catch {
           if (!disposed) inventory.set('error')

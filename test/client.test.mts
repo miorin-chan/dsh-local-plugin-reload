@@ -86,7 +86,13 @@ test('confirms and performs a card uninstall in the Local tab without opening de
     remote: {
       $on: () => () => {},
       pluginManager: {
-        listBundles: async () => ({ ok: true, value: inventory }),
+        listBundles: async (...args) => {
+          if (args.length !== 1) {
+            throw new Error(`client api: pluginManager/listBundles expected 1 argument(s), got ${args.length}`)
+          }
+          assert.deepEqual(args[0], {})
+          return { ok: true, value: inventory }
+        },
         removeBundle: async name => {
           removed.push(name)
           inventory = inventory.filter(bundle => bundle.name !== name)
@@ -186,7 +192,18 @@ test('keeps the reload editor collapsed at the page bottom and opens it from the
     locale: { register: () => () => {}, resolveText: title => title, bind: () => key => key,
       subscribe: () => () => {}, getSnapshot: () => ({ active: 'en' }) },
     slots: { inject: (_name, mount) => mount(), register: ({ name }, view) => { views.set(name, view); return () => {} } },
-    remote: { $on: () => () => {}, pluginManager: { listBundles: async () => ({ ok: true, value: [bundle, atlas] }) } },
+    remote: {
+      $on: () => () => {},
+      pluginManager: {
+        listBundles: async (...args) => {
+          if (args.length !== 1) {
+            throw new Error(`client api: pluginManager/listBundles expected 1 argument(s), got ${args.length}`)
+          }
+          assert.deepEqual(args[0], {})
+          return { ok: true, value: [bundle, atlas] }
+        },
+      },
+    },
   })
   const pkg = { name: bundle.name, rows: [] }
   const allowed = method => method !== 'pluginManager/denied'
@@ -275,7 +292,18 @@ test('yields plugins.detail.badge to @miorin/dsh-atlas-dev while keeping its own
       entriesOfSlot: name => (name === 'plugins.detail.badge' ? badgeEntries : []),
       subscribe: (_name, listener) => { listeners.add(listener); return () => { listeners.delete(listener) } },
     },
-    remote: { $on: () => () => {}, pluginManager: { listBundles: async () => ({ ok: true, value: bundles }) } },
+    remote: {
+      $on: () => () => {},
+      pluginManager: {
+        listBundles: async (...args) => {
+          if (args.length !== 1) {
+            throw new Error(`client api: pluginManager/listBundles expected 1 argument(s), got ${args.length}`)
+          }
+          assert.deepEqual(args[0], {})
+          return { ok: true, value: bundles }
+        },
+      },
+    },
   })
   const Badge = views.get('plugins.detail.badge')
   const allowed = () => true

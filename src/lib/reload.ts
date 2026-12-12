@@ -57,7 +57,7 @@ export type UninstallOutcome = { kind: 'uninstallDone' | 'uninstallRestart' | 'u
 
 export async function uninstall(manager: UninstallManager, target: ReloadTarget): Promise<UninstallOutcome> {
   try {
-    const inventory = await manager.listBundles()
+    const inventory = await manager.listBundles({})
     if (!inventory.ok) return { kind: 'removeFailed', detail: inventory.error.message }
     const existing = inventory.value.find(bundle => bundle.name === target.name)
     const current = existing && uninstallTarget(existing)
@@ -88,7 +88,7 @@ export async function reload(
   let removed = retryInstall
   async function removalFailure(detail: string): Promise<Outcome> {
     try {
-      const current = await manager.listBundles()
+      const current = await manager.listBundles({})
       if (current.ok && !current.value.some(bundle => bundle.name === target.name && bundle.installed)) {
         return { kind: 'removeFailed', detail, retryInstall: true }
       }
@@ -99,7 +99,7 @@ export async function reload(
   }
   try {
     stage('checking')
-    const inventory = await manager.listBundles()
+    const inventory = await manager.listBundles({})
     if (!inventory.ok) return { kind: failure, detail: inventory.error.message, retryInstall: removed }
     const existing = inventory.value.find(bundle => bundle.name === target.name)
     const current = existing && reloadTarget(existing)
