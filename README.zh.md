@@ -14,11 +14,11 @@
 ## 实拍截图
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
-width="371" alt="本地链接的演示插件的破坏性重载确认框" src="docs/assets/screenshots/main-light.png"> </picture>
+width="422" alt="本地链接的演示插件的破坏性重载确认框" src="docs/assets/screenshots/main-light.png"> </picture>
 
 **「本地」页签**
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/entry-dark.png">
-<img width="787" alt="插件页的「本地」页签" src="docs/assets/screenshots/entry-light.png"> </picture>
+<img width="800" alt="插件页的「本地」页签" src="docs/assets/screenshots/entry-light.png"> </picture>
 
 [项目文档](docs/README.md)
