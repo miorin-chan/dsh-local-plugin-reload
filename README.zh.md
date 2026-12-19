@@ -13,9 +13,12 @@
 
 ## 实拍截图
 
-![本地链接的演示插件的破坏性重载确认框](docs/assets/screenshots/main-light.png)
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
+width="371" alt="本地链接的演示插件的破坏性重载确认框" src="docs/assets/screenshots/main-light.png"> </picture>
 
-[深色模式主图](docs/assets/screenshots/main-dark.png) · 「本地」页签 ([浅色](docs/assets/screenshots/entry-light.png)
-/ [深色](docs/assets/screenshots/entry-dark.png))
+**「本地」页签**
+
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/entry-dark.png">
+<img width="787" alt="插件页的「本地」页签" src="docs/assets/screenshots/entry-light.png"> </picture>
 
 [项目文档](docs/README.md)
