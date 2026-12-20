@@ -19,12 +19,12 @@ The **Local** tab and the **Destructive reload** confirmation for a demo bundle 
 reinstall was not confirmed).
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png">
-<img width="422" alt="Destructive reload confirmation for a locally linked demo bundle"
+<img width="371" alt="Destructive reload confirmation for a locally linked demo bundle"
 src="docs/assets/screenshots/main-light.png"> </picture>
 
 **Local tab**
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/entry-dark.png">
-<img width="800" alt="Local tab in Plugins" src="docs/assets/screenshots/entry-light.png"> </picture>
+<img width="787" alt="Local tab in Plugins" src="docs/assets/screenshots/entry-light.png"> </picture>
 
 [Project documentation](docs/README.md)
